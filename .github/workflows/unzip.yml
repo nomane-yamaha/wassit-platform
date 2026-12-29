@@ -1,0 +1,19 @@
+name: Unzip
+on: push
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test -f wassit-platform.zip || exit 0
+          unzip -o wassit-platform.zip
+          cp wassit-platform/* .
+          rm -r wassit-platform wassit-platform.zip
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Add the platform files"
+          git push
