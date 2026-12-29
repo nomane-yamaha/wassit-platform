@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wassit platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="login" class="w" hidden>
+  <h1>Wassit platform</h1>
+  <label for="email">Email<input class="f" id="email" type="email" autocomplete="username" required></label>
+  <label for="password">Password<input class="f" id="password" type="password" autocomplete="current-password" required></label>
+  <p id="lerr" class="err" role="alert"></p>
+  <button class="go">Sign in</button>
+</form>
+<div id="app">
+<div id="top"><div class="w"><div class="bar"><h1>Wassit platform</h1><button id="out" hidden>Sign out</button></div><p id="demo" hidden><strong>Demo mode.</strong> Data stays in this browser only. Do not enter real clients yet.</p><nav id="nav" aria-label="Sections"></nav><div id="board"></div></div></div>
+<main class="w"><p id="say" class="err" role="alert" hidden></p><div id="main"><p style="margin-top:24px">Loading your containers…</p></div>
+<section id="quote" hidden><div class="bar"><h2>Make a quote</h2></div><div class="two"><div><div class="g" style="margin-top:0">
+<label for="qc" class="wide">Client<input class="f" id="qc" autocomplete="off"></label>
+<label for="qg" class="wide">Goods<input class="f" id="qg" autocomplete="off"></label>
+<label for="qv">Price of goods (MRU)<input class="f" id="qv" type="number" min="0" step="any" inputmode="decimal"></label>
+<label for="qf">Service fee (%)<input class="f" id="qf" type="number" min="0" step="any" inputmode="decimal" value="5"></label>
+<label for="qm">Volume (m³)<input class="f" id="qm" type="number" min="0" step="any" inputmode="decimal"></label>
+<label for="qr">Transport per m³ (MRU)<input class="f" id="qr" type="number" min="0" step="any" inputmode="decimal"></label></div></div>
+<div><div id="qo"></div><div class="acts"><button class="go" data-a="qcopy">Copy quote</button><button data-a="qsave">Save as client order</button></div></div></div></section></main>
+<dialog id="dlg" aria-labelledby="dt"><form id="frm"><h2 id="dt"></h2><div id="fs" class="g"></div><p id="ferr" class="err" role="alert"></p><div class="bar" style="margin:0"><span class="acts"><button class="go" id="sv">Save</button><button type="button" id="cx">Cancel</button></span><button type="button" id="del">Delete</button></div></form></dialog>
+<dialog id="md" aria-labelledby="mt"><h2 id="mt">Client update</h2><div class="msgbox" id="mx"></div><p class="m">Read it before you send it. Costs and profit are never included.</p><div class="acts"><button class="go" data-a="mcopy">Copy</button><a class="b" id="mw" target="_blank" rel="noopener">Open WhatsApp</a><button data-a="mclose">Close</button></div></dialog>
+</div>
+<script src="config.js"></script>
+<script src="database.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
